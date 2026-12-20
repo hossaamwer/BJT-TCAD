@@ -43,6 +43,24 @@ log off
 #     solve vbase=0.7025 vstep=0.0025 vfinal=0.80 name=base
 #     log off
 # ---------------------------------------------------------------------
+solve init
+solve vcollector=0.5
+solve vcollector=1.0
+solve vcollector=2.0
+solve vbase=0.1 vstep=0.1 vfinal=0.60 name=base
+log outf=gm_fine.log
+solve vbase=0.6025 vstep=0.0025 vfinal=0.70 name=base
+log off
 victoryvisual gummel.log
+
+extract init infile="gummel.log"
+extract name="beta" curve(v."base", i."collector"/i."base") outfile="beta.dat"
+extract name="beta_max" max(curve(v."base", i."collector"/i."base"))
+victoryvisual beta.dat
+
+extract init infile="gm_fine.log"
+extract name="ic_below" y.val from curve(v."base", i."collector") where x.val=0.6475
+extract name="ic_q" y.val from curve(v."base", i."collector") where x.val=0.65
+extract name="ic_above" y.val from curve(v."base", i."collector") where x.val=0.6525
 
 quit
