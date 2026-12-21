@@ -1,17 +1,11 @@
-# BJT TCAD project
+# BJT TCAD
 
-Open BJT_Report.docx for the team report. Parts B, D and E have space for contributions. The cover includes student IDs. Keep this repository private.
+[Download the team report](./BJT_Report.docx) for the NPN structure, transistor characteristics, Early effect, common-emitter amplifier and MOSFET comparison. Section C4 uses approximate readings from Figure 8.
 
 ## Simulation order
 
-Run DeckBuild from the decks folder so the files share one working directory.
+Run DeckBuild from the decks folder. Start with partA_npn_structure.in to generate npn_eq.str. The team base depth is 0.40 µm. Use partA_no_buried.in for the separate A4 comparison.
 
-1. Run partA_npn_structure.in to create npn_eq.str. The team base depth is 0.40 µm. For A4, partA_no_buried.in saves its comparison separately.
-2. Run partB_gummel.in and partC_output_characteristics.in for Part B. The second filename follows the course naming.
-3. Run partC_basewidth.in for the 1 V and 5 V structures. Cut vertically from (0.5, 0) to (0.5, 3) µm. Confirm the width estimates and use out4.log at 0.4 µA/µm to complete C4.
-4. Fill the bias, width and resistance placeholders in partD_ce_amplifier.in using Part B. Follow the deck comments for transient runs.
-5. For the bonus, run bonus_nmos_structure.in before filling bonus_cs_amplifier.in.
+For Part B use partB_gummel.in and partC_output_characteristics.in. Part C uses partC_basewidth.in with a vertical cut at x = 0.50 µm and a fixed base current of 400 nA/µm.
 
-## File status
-
-A and C follow the Victory Device code from the team discussion. B uses the supplied sweeps with Victory commands. D and the bonus are original course templates for ATLAS. This package has not been run in Silvaco. Generated structures and logs are produced locally.
+The amplifier and bonus files in this snapshot are course templates. Use the report for the team's circuit values and simulation results.
