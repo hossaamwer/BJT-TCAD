@@ -71,4 +71,8 @@ log off
 
 victoryvisual out1.log -overlay out2.log out3.log out4.log
 
+extract init infile="out1.log"
+extract name="ic1_2V" y.val from curve(v."collector", i."collector") where x.val=2.0
+extract name="ic1_3V" y.val from curve(v."collector", i."collector") where x.val=3.0
+
 quit

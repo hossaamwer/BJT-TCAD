@@ -1,11 +1,20 @@
 # BJT TCAD
 
-[Download the team report](./BJT_Report.docx) for the NPN structure, transistor characteristics, Early effect, common-emitter amplifier and MOSFET comparison. Section C4 uses approximate readings from Figure 8.
+[Team report](./BJT_Report.docx) · [Silvaco Victory Device decks](./decks)
 
-## Simulation order
+Run DeckBuild from the decks folder so that each run can find the structures saved by earlier simulations.
 
-Run DeckBuild from the decks folder. Start with partA_npn_structure.in to generate npn_eq.str. The team base depth is 0.40 µm. Use partA_no_buried.in for the separate A4 comparison.
+| Part | Deck | Result |
+| --- | --- | --- |
+| A | partA_npn_structure.in | npn_eq.str with a 0.40 µm base depth |
+| A4 | partA_no_buried.in | Separate structure without the buried layer |
+| B | partB_gummel.in | Gummel plot, beta and fine sweep around 0.65 V |
+| B | partC_output_characteristics.in | Four output curves and out1 current extraction at 2 and 3 V |
+| C | partC_basewidth.in | Compare vertical cuts at x = 0.50 µm for 1 V and 5 V |
+| D | partD_ce_amplifier.in | DC sweep in ce_dc.log |
+| D | partD_ce_2mV.in | Small signal at 10 MHz in ce_2mV.log |
+| D | partD_ce_50mV.in | Clipping at 10 MHz in ce_50mV.log |
+| E | bonus_nmos_structure.in | nmos_eq.str and threshold sweep |
+| E | bonus_cs_amplifier.in | Common-source DC sweep in cs_dc.log |
 
-For Part B use partB_gummel.in and partC_output_characteristics.in. Part C uses partC_basewidth.in with a vertical cut at x = 0.50 µm and a fixed base current of 400 nA/µm.
-
-The amplifier and bonus files in this snapshot are course templates. Use the report for the team's circuit values and simulation results.
+Run A before B, C and D. For E, run the NMOS structure first. Section C4 uses approximate readings from the out4 curve in Figure 8 at 400 nA/µm.

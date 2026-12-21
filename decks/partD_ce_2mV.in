@@ -1,0 +1,20 @@
+go victorydevice
+.begin
+
+vcc   3 0 5.0
+vin   1 0 0.65 sin 0.65 0.002 10meg
+rc    3 2 2.5k
+abjt  1=base 2=collector 0=emitter infile=npn_eq.str width=931
+
+.numeric vchange=0.1 imaxdc=80
+.options print
+.log outfile=ce_2mV.log
+
+.tran 1ns 200ns
+
+.end
+
+models device=abjt reg=1 bipolar
+method newton trap
+
+quit

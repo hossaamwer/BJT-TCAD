@@ -7,18 +7,18 @@
 #  Needs the structure file saved by E1: nmos_eq.str
 # =====================================================================
 
-go atlas
+go victorydevice
 .begin
 
 vdd   3 0 5.0
-vin   1 0 <<VGS>>
-rd    3 2 <<RD>>
-amos  1=gate 2=drain 0=source 0=substrate infile=nmos_eq.str width=<<WIDTH>>
+vin   1 0 1.93
+rd    3 2 2.5k
+amos  1=gate 2=drain 0=source 0=substrate infile=nmos_eq.str width=100
 
 .numeric vchange=0.1 imaxdc=80
 .options print
 .log outfile=cs_dc.log
-.dc vin <<VGS-0.2>> <<VGS+0.4>> 0.025
+.dc vin 1.73 2.33 0.025
 .end
 
 models device=amos reg=1 cvt srh
